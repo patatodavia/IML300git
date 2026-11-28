@@ -1,54 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coding Projects</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.js"></script>
-  <script src="Blob2.js"></script>
-  <link rel="stylesheet" href="indexstyle.css">
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Projects | Davia Dowd</title>
+  <meta name="description" content="Creative coding and interactive media projects by Davia Dowd for IML 300 at USC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Karantina:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#000;--text:#e8e8e8;--muted:#9a9a9a;--green:rgb(0,255,34);--green-soft:rgb(145,249,150);
+--line:rgba(145,249,150,.28);--display:'Karantina','Impact',system-ui,sans-serif;
+--body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--nav-h:64px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.65;margin:0;
+min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(60vmax 40vmax at 90% -10%,rgba(0,255,34,.10),transparent 70%),
+radial-gradient(50vmax 40vmax at -10% 60%,rgba(145,249,150,.07),transparent 70%)}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--green);color:#000;padding:8px 16px;border-radius:6px;z-index:1000}
+.skip-link:focus{left:8px}
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;min-height:var(--nav-h);display:flex;align-items:center;
+justify-content:space-between;flex-wrap:wrap;gap:4px 24px;padding:8px 32px;background:rgba(0,0,0,.94);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.wordmark:hover{text-decoration:none;color:var(--green-soft)}
+.nav-links{display:flex;flex-wrap:wrap;gap:2px 6px}
+.nav-links a{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;color:var(--green-soft);padding:8px 12px;border-radius:8px;transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--green);color:#000;text-decoration:none}
+.nav-links a[aria-current="page"]{background:var(--green-soft);color:#000}
+.page-head{padding:calc(var(--nav-h) + 72px) 32px 40px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(56px,10vw,120px);line-height:.92;margin:0 0 20px;color:#fff;text-transform:uppercase}
+h1::before{content:"";display:block;width:64px;height:5px;background:var(--green);margin-bottom:22px}
+.intro{max-width:60ch;margin:0;color:var(--text);font-size:20px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.jump a{display:block;font-size:14px;color:var(--green-soft);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
+.jump a:hover{background:var(--green-soft);color:#000;text-decoration:none}
+.project{padding:56px 32px;border-top:1px solid var(--line)}
+.project-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:48px}
+.project-text{position:sticky;top:calc(var(--nav-h) + 24px);align-self:start}
+.num{font-family:var(--display);font-size:26px;line-height:1;color:var(--muted);margin:0 0 10px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,56px);line-height:.95;margin:0 0 14px;color:#fff}
+.project-text p{margin:0 0 16px;color:var(--text);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;color:var(--green-soft);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+.block{margin:0 0 32px}.block:last-child{margin-bottom:0}
+.block-label{font-family:var(--display);font-weight:700;font-size:28px;line-height:1;color:var(--green-soft);margin:0 0 6px}
+.block-note{margin:0 0 14px;color:var(--muted);font-size:16px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+.gallery.one{grid-template-columns:1fr}
+.gallery.three{grid-template-columns:repeat(3,1fr)}
+.gallery figure{margin:0}
+.thumb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.thumb img{display:block;width:100%;height:auto;background:#111;border:1px solid var(--line);border-radius:10px;transition:border-color .2s}
+.thumb:hover img,.thumb:focus-visible img{border-color:var(--green)}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.video{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#111}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+dialog#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog#lb::backdrop{background:rgba(0,0,0,.92)}
+.lb-inner{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 24px 24px}
+.lb-inner img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:6px}
+.lb-cap{color:var(--muted);font-size:15px;text-align:center;min-height:1.2em}
+.lb-close{position:absolute;top:14px;right:18px;font-family:var(--display);font-weight:700;font-size:28px;color:#000;background:var(--green-soft);border:0;border-radius:8px;padding:6px 18px;cursor:pointer}
+.lb-close:hover{background:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;padding:24px;border:2px solid var(--line);border-radius:10px;background:rgba(0,0,0,.35)}
+.card h2{font-size:44px}
+.card .num{margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:18px}
+.btn{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;padding:10px 22px;border-radius:10px;border:2px solid var(--green-soft);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{text-decoration:none}
+.btn-solid{background:var(--green-soft);color:#000}.btn-solid:hover{background:var(--green);border-color:var(--green)}
+.btn-ghost{background:transparent;color:var(--green-soft)}.btn-ghost:hover{background:var(--green-soft);color:#000}
+.simple{padding:56px 32px;border-top:1px solid var(--line)}
+.simple p{max-width:62ch;margin:0 0 16px}
+.pager{padding:40px 32px;border-top:1px solid var(--line)}
+.pager-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding:28px 32px;font-size:14px;color:var(--muted)}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+.footer-inner nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media(max-width:900px){.project-grid{grid-template-columns:1fr;gap:28px}.project-text{position:static}}
+@media(max-width:720px){.site-nav{padding:8px 16px;justify-content:center}.nav-links a{font-size:22px;padding:6px 9px}.wordmark{font-size:30px}
+.page-head{padding:calc(var(--nav-h) + 90px) 20px 32px}.project,.simple,.pager,footer{padding-left:20px;padding-right:20px}
+.gallery,.gallery.three{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
 <body>
-    <div class="nav-dropdown">
-      <span class="nav-dropdown-btn">MENU ▾</span>
-      <div class="nav-dropdown-menu">
-        <a href="index.html">HOME</a>
-        <a href="FabLab.html">FAB LAB (Laser Engraving) PROJECTS</a>
-        <a href="CharacterEnvironment.html">CHARACTER & ENVIRONMENT DESIGN</a>
-        <a href="GraphicDesign.html">GRAPHIC DESIGN PROJECTS</a>
-        <a href="coding.html">CODING PROJECTS</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <a class="wordmark" href="index.html">Davia Dowd</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="FabLab.html">Fab Lab</a>
+      <a href="CharacterEnvironment.html">Character &amp; Environment</a>
+      <a href="GraphicDesign.html">Graphic Design</a>
+      <a href="coding.html" aria-current="page">Coding</a>
+    </nav>
+  </header>
+
+  <main id="main">
+  <header class="page-head"><div class="wrap">
+    <h1>Coding Projects</h1>
+    <p class="intro">Interactive media projects from IML 300, Creative Web Programming.</p>
+  </div></header>
+
+  <section class="project" aria-labelledby="proj-t">
+    <div class="project-grid" style="grid-template-columns:1fr">
+      <div>
+        <h2 id="proj-t">Projects</h2>
+        <div class="cards" style="margin-top:24px">
+          <article class="card">
+            <p class="num">01</p>
+            <h2>Interactive Audio &amp; Visual</h2>
+            <ul class="tags"><li>p5.js</li></ul>
+            <div class="btns"><a class="btn btn-solid" href="https://editor.p5js.org/patatodavia/full/OqLcxI1gD">Edited Music Cryptogram</a></div>
+          </article>
+          <article class="card">
+            <p class="num">02</p>
+            <h2>HyperNarrative</h2>
+            <ul class="tags"><li>Interactive story</li></ul>
+            <div class="btns"><a class="btn btn-solid" href="A_Tism/A-TismIndex.html">A-tism</a></div>
+          </article>
+          <article class="card">
+            <p class="num">03</p>
+            <h2>Networked Care</h2>
+            <ul class="tags"><li>Web design</li></ul>
+            <div class="btns">
+              <a class="btn btn-solid" href="WDMGWA/WDMGWAindex.html">WDMGWA</a>
+              <a class="btn btn-ghost" href="https://www.figma.com/design/DQrDjPUWvSWzQz9aXcfTY2/WDMGWA-Logo?t=qrg8OMv5Okj4lyyk-1">Concept in Figma</a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
-<div class="content">
-<div>
-      <h1>Presentation</h1>
-      <a href="https://docs.google.com/presentation/d/1rWfgaixm8BQ7ycn-djQifaAdACWZTeRg6Aw5Oup5jUA/edit?usp=sharing">Pecha Kucha: Maya Man</a>
-    </div>
+  </section>
 
-    <div>
-      <h1>Projects</h1>
-      <h4>Project 1: Interactive Audio & Visual with p5.js</h4>
-      <a href="https://editor.p5js.org/patatodavia/full/OqLcxI1gD">Final: Edited Music Cryptogram</a>
-      <h4>Project 2: HyperNarrative</h4>
-      <a href="A_Tism/A-TismIndex.html">Final: A-tism</a>
-      <h4>Project 3: Networked Care</h4>
-      <a href="https://www.figma.com/design/DQrDjPUWvSWzQz9aXcfTY2/WDMGWA-Logo?t=qrg8OMv5Okj4lyyk-1">Concept</a> <br>
-      <a href="WDMGWA/WDMGWAindex.html">Final: WDMGWA</a>
+  <section class="project" aria-labelledby="pres-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <h2 id="pres-t">Presentation</h2>
+      </div>
+      <div class="project-media">
+        <div class="cards"><article class="card">
+          <h2>Pecha Kucha: Maya Man</h2>
+          <div class="btns"><a class="btn btn-solid" href="https://docs.google.com/presentation/d/1rWfgaixm8BQ7ycn-djQifaAdACWZTeRg6Aw5Oup5jUA/edit?usp=sharing">View slides</a></div>
+        </article></div>
+      </div>
     </div>
+  </section>
 
-    <div>
-      <h1>Exercises</h1>
-      <ul>
-        <iframe src="https://editor.p5js.org/patatodavia/full/h1v9d45Iw" width="50%" height="600" title="p5.js Sketch 1" style="border:1px solid #ccc;"></iframe>
-        <iframe src="https://editor.p5js.org/patatodavia/full/Bh-76e31a" width="810" height="850" title="p5.js Sketch 3" style="border:1px solid #ccc;"></iframe>
-        <iframe src="http://editor.p5js.org/patatodavia/full/84KlqUEhz" width="100%" height="600" title="p5.js Sketch 2" style="border:1px solid #ccc;"></iframe>
-        <iframe src="https://editor.p5js.org/patatodavia/full/kc7awRGZf" width="100%" height="600" title="p5.js Sketch 4" style="border:1px solid #ccc;"></iframe>
-      </ul>
+  <section class="project" aria-labelledby="thoughts-t">
+    <div class="project-grid">
+      <div class="project-text"><h2 id="thoughts-t">Thoughts</h2></div>
+      <div class="project-media">
+        <p style="margin:0;max-width:62ch;font-size:19px">These websites are for a class called IML 300, and it is one of my favorite classes I have taken at USC so far. I love learning about interactive media and coding, and I can see so many uses for it in my future career, no matter what I do.</p>
+      </div>
     </div>
-
-    <!--add a h1 element called 'Thoughts' Below-->
-    <h1>Thoughts</h1>
-    <p>
-      These websites is for a class called IML 300, and it is one of my favorite classes I have taken at USC so far. I love learning about interactive media and coding, and I can see so many uses for it in my future career, no matter what I do. 
-      
-    </p>
+  </section>
+  </main>
+  <div class="pager"><div class="pager-inner"><a class="btn btn-ghost" href="GraphicDesign.html">&larr; Graphic Design</a><a class="btn btn-solid" href="index.html">Back to home</a></div></div>
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 Davia Dowd. IML 300, University of Southern California.</span>
+      <nav aria-label="Footer">
+        <a href="FabLab.html">Fab Lab</a>
+        <a href="CharacterEnvironment.html">Character &amp; Environment</a>
+        <a href="GraphicDesign.html">Graphic Design</a>
+        <a href="coding.html">Coding</a>
+        <a href="mailto:dferree@usc.edu">dferree@usc.edu</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

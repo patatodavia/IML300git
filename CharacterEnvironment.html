@@ -1,237 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Character Design and Environment Design</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.js"></script>
-  <script src="Blob2.js"></script>
-  <script src="Carousel.js"></script>
-  <link rel="stylesheet" href="indexstyle.css">
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character &amp; Environment Design | Davia Dowd</title>
+  <meta name="description" content="Character and environment design projects by Davia Dowd, including concept art, character sheets, and original stories.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Karantina:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#000;--text:#e8e8e8;--muted:#9a9a9a;--green:rgb(0,255,34);--green-soft:rgb(145,249,150);
+--line:rgba(145,249,150,.28);--display:'Karantina','Impact',system-ui,sans-serif;
+--body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--nav-h:64px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.65;margin:0;
+min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(60vmax 40vmax at 90% -10%,rgba(0,255,34,.10),transparent 70%),
+radial-gradient(50vmax 40vmax at -10% 60%,rgba(145,249,150,.07),transparent 70%)}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--green);color:#000;padding:8px 16px;border-radius:6px;z-index:1000}
+.skip-link:focus{left:8px}
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;min-height:var(--nav-h);display:flex;align-items:center;
+justify-content:space-between;flex-wrap:wrap;gap:4px 24px;padding:8px 32px;background:rgba(0,0,0,.94);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.wordmark:hover{text-decoration:none;color:var(--green-soft)}
+.nav-links{display:flex;flex-wrap:wrap;gap:2px 6px}
+.nav-links a{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;color:var(--green-soft);padding:8px 12px;border-radius:8px;transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--green);color:#000;text-decoration:none}
+.nav-links a[aria-current="page"]{background:var(--green-soft);color:#000}
+.page-head{padding:calc(var(--nav-h) + 72px) 32px 40px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(56px,10vw,120px);line-height:.92;margin:0 0 20px;color:#fff;text-transform:uppercase}
+h1::before{content:"";display:block;width:64px;height:5px;background:var(--green);margin-bottom:22px}
+.intro{max-width:60ch;margin:0;color:var(--text);font-size:20px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.jump a{display:block;font-size:14px;color:var(--green-soft);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
+.jump a:hover{background:var(--green-soft);color:#000;text-decoration:none}
+.project{padding:56px 32px;border-top:1px solid var(--line)}
+.project-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:48px}
+.project-text{position:sticky;top:calc(var(--nav-h) + 24px);align-self:start}
+.num{font-family:var(--display);font-size:26px;line-height:1;color:var(--muted);margin:0 0 10px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,56px);line-height:.95;margin:0 0 14px;color:#fff}
+.project-text p{margin:0 0 16px;color:var(--text);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;color:var(--green-soft);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+.block{margin:0 0 32px}.block:last-child{margin-bottom:0}
+.block-label{font-family:var(--display);font-weight:700;font-size:28px;line-height:1;color:var(--green-soft);margin:0 0 6px}
+.block-note{margin:0 0 14px;color:var(--muted);font-size:16px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+.gallery.one{grid-template-columns:1fr}
+.gallery.three{grid-template-columns:repeat(3,1fr)}
+.gallery figure{margin:0}
+.thumb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.thumb img{display:block;width:100%;height:auto;background:#111;border:1px solid var(--line);border-radius:10px;transition:border-color .2s}
+.thumb:hover img,.thumb:focus-visible img{border-color:var(--green)}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.video{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#111}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+dialog#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog#lb::backdrop{background:rgba(0,0,0,.92)}
+.lb-inner{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 24px 24px}
+.lb-inner img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:6px}
+.lb-cap{color:var(--muted);font-size:15px;text-align:center;min-height:1.2em}
+.lb-close{position:absolute;top:14px;right:18px;font-family:var(--display);font-weight:700;font-size:28px;color:#000;background:var(--green-soft);border:0;border-radius:8px;padding:6px 18px;cursor:pointer}
+.lb-close:hover{background:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;padding:24px;border:2px solid var(--line);border-radius:10px;background:rgba(0,0,0,.35)}
+.card h2{font-size:44px}
+.card .num{margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:18px}
+.btn{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;padding:10px 22px;border-radius:10px;border:2px solid var(--green-soft);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{text-decoration:none}
+.btn-solid{background:var(--green-soft);color:#000}.btn-solid:hover{background:var(--green);border-color:var(--green)}
+.btn-ghost{background:transparent;color:var(--green-soft)}.btn-ghost:hover{background:var(--green-soft);color:#000}
+.simple{padding:56px 32px;border-top:1px solid var(--line)}
+.simple p{max-width:62ch;margin:0 0 16px}
+.pager{padding:40px 32px;border-top:1px solid var(--line)}
+.pager-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding:28px 32px;font-size:14px;color:var(--muted)}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+.footer-inner nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media(max-width:900px){.project-grid{grid-template-columns:1fr;gap:28px}.project-text{position:static}}
+@media(max-width:720px){.site-nav{padding:8px 16px;justify-content:center}.nav-links a{font-size:22px;padding:6px 9px}.wordmark{font-size:30px}
+.page-head{padding:calc(var(--nav-h) + 90px) 20px 32px}.project,.simple,.pager,footer{padding-left:20px;padding-right:20px}
+.gallery,.gallery.three{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
 <body>
-  <div class="nav-dropdown">
-  <span class="nav-dropdown-btn">MENU ▾</span>
-  <div class="nav-dropdown-menu">
-    <a href="index.html">HOME</a>
-    <a href="FabLab.html">FAB LAB (Laser Engraving) PROJECTS</a>
-    <a href="CharacterEnvironment.html">CHARACTER & ENVIRONMENT DESIGN</a>
-    <a href="GraphicDesign.html">GRAPHIC DESIGN PROJECTS</a>
-    <a href="coding.html">CODING PROJECTS</a>
-  </div>
-</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <a class="wordmark" href="index.html">Davia Dowd</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="FabLab.html">Fab Lab</a>
+      <a href="CharacterEnvironment.html" aria-current="page">Character &amp; Environment</a>
+      <a href="GraphicDesign.html">Graphic Design</a>
+      <a href="coding.html">Coding</a>
     </nav>
+  </header>
 
-    </nav>
-
-  <!-- <div class="content">
-<h1>Concept art, both Charachter and spaceship/little guy design for a school project where we recreated the story of Medusa as a space punk lesbian romance. </h1>   
-<img src="Med1.png"style="width:100%; height:auto;">
-<img src="Med2.png"style="width:100%; height:auto;">
-<img src="Med3.png"style="width:100%; height:auto;">
-<img src="PresentingArt.png" style="width:100%; height:auto;">
-<h1> Concept art for another group project where we made a vocaloid charcter. </h1>
-<img src="Azur1.png" style="width: 50%; height:auto;">
-<img src="Azur2.png" style="width: 50%; height:auto;">
-<img src="Azur3.png" style="width:100%; height:auto;">
-<h1> Characters from a webseries I plan on creating, about the way in which Autistic people are often protrayed as steryotypical monsters and how a lot of autistic traits mesh well with vampire qualities.</h1>
-<img src="Screenshot 2026-02-12 at 12.46.34 AM.png" alt="3 Characters one big bat creepy but cute, one very spikey, one fairy depresso espresso" style="width:100%; height:auto;">
-<h1> Facial Expressions for my Cinderella as a knight Charachter (all hand inked)</h1>
-<img src="CindChar2.png"style="width:40%; height:auto;" alt="A character with short hair and a crown, in 4 different facial expressions, one happy, one sad, one angry, one surprised">
-<img src="CindChar1.png"style="width:40%; height:auto;" alt="A character with short hair and a crown, in 4 different facial expressions, one happy, one sad, one angry, one surprised">
-<img src="CindChar3.png"style="width:40%; height:auto;" alt="A character with short hair and a crown, in 4 different facial expressions, one happy, one sad, one angry, one surprised">
-<h1> Granny Smith the drag queen boxer, need I say more?</h1>
-<img src="GrannySmithScreen.png"style="width:40%; height:auto;" alt="A drag queen boxer int he shape of an apple bursting out of a small knitted cardigan">
-
-<h1> Two character sheets for an Original story about a world where magic is infused into wood.</h1>
-<img src="OrpheusCharacterSheet1.jpg" style="width:40%; height:auto;" alt="A character sheet for a character named Orpheus, who is a young person with short brown hair in a knot">
-<img src="PhotiosCharacterSheet1.jpg" style="width:40%; height:auto;" alt="A character sheet for a character named Photios, who is wearing a cloak made entirely of dried bark">
-<h1> A character I created originally as a fairy godmother, as part of my cinderella story, but then realized had too much main chracter energy adn needed a story/ video game of her own.</h1>
-<img src="Jia1.png" style="width:40%; height:auto;">
-<img src="Jia2.png" style="width:40%; height:auto;">
-<img src="Jia3.png" style="width:40%; height:auto;">
-<footer> Last Updated: February 2026 </footer>
-  </div> -->
-  </nav>
-
-  <div class="content">
-
-    <div class="carousel-wrapper">
-      <div class="carousel-track-container">
-        <div class="carousel-track">
-
-          <!-- Slide 1: Medusa -->
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="Med1.png" alt="Medusa concept art 1">
-            </div>
-            <div class="slide-caption">
-              <h2>Medusa — Space Punk Lesbian Romance</h2>
-              <p>Concept art, character and spaceship/little guy design for a school project where we recreated the story of Medusa as a space punk lesbian romance.</p>
-            </div>
-          </div>
-
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="Med2.png" alt="Medusa concept art 2">
-            </div>
-            <div class="slide-caption">
-              <h2>Medusa — Space Punk Lesbian Romance</h2>
-              <p>Concept art, character and spaceship/little guy design for a school project where we recreated the story of Medusa as a space punk lesbian romance.</p>
-            </div>
-          </div>
-
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="Med3.png" alt="Medusa concept art 3">
-            </div>
-            <div class="slide-caption">
-              <h2>Medusa — Space Punk Lesbian Romance</h2>
-              <p>Concept art, character and spaceship/little guy design for a school project where we recreated the story of Medusa as a space punk lesbian romance.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="PresentingArt.png" alt="Presenting art">
-            </div>
-            <div class="slide-caption">
-              <h2>Medusa — Space Punk Lesbian Romance</h2>
-              <p>Presenting the final art for the Medusa project, in the Norris Cinema Theater.</p>
-            </div>
-          </div>
-          <!-- Slide 2.5: Seal -->
-           <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="Seal1.png" alt="Seal character art">
-            </div>
-            <div class="slide-caption">
-              <h2>Seal Character</h2>
-              <p>Concept art for a character I designed for a character design class, of a pacific harbor seal</p>
-            </div>
-          </div>
-           <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="Seal2.png" alt="Seal2 character art">
-            </div>
-            <div class="slide-caption">
-              <h2>Seal Character</h2>
-              <p>Concept art for a character I designed for a character design class, of a pacific harbor seal</p>
-            </div>
-          </div>
-
-          <!-- Slide 2: Vocaloid -->
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="Azur1.png" alt="Vocaloid concept art 1">
-            </div>
-            <div class="slide-caption">
-              <h2>Vocaloid Character</h2>
-              <p>Concept art for a group project where we designed an original vocaloid character.</p>
-            </div>
-          </div>
-
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="Azur2.png" alt="Vocaloid concept art 2">
-            </div>
-            <div class="slide-caption">
-              <h2>Vocaloid Character</h2>
-              <p>Concept art for a group project where we designed an original vocaloid character.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <div class="slide-media">
-            <img src="Azur3.png" alt="Vocaloid concept art 3">
-            </div>
-            <div class="slide-caption">
-              <h2>Vocaloid Character</h2>
-              <p>Concept art for a group project where we designed an original vocaloid character.</p>
-            </div>
-          </div>
-
-          <!-- Slide 3: Vampire Webseries -->
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="Screenshot 2026-02-12 at 12.46.34 AM.png" alt="3 Characters: one big bat creepy but cute, one very spikey, one fairy depresso espresso">
-            </div>
-            <div class="slide-caption">
-              <h2>Autistic Vampire Webseries</h2>
-              <p>Characters from a webseries I plan on creating, about the way autistic people are often portrayed as stereotypical monsters and how many autistic traits mesh well with vampire qualities.</p>
-            </div>
-          </div>
-
-          <!-- Slide 4: Cinderella -->
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="CindChar2.png" alt="Cinderella knight character expressions">
-              <img src="CindChar1.png" alt="Cinderella knight character expressions">
-              <img src="CindChar3.png" alt="Cinderella knight character expressions">
-            </div>
-            <div class="slide-caption">
-              <h2>Cinderella as a Knight — Facial Expressions</h2>
-              <p>Facial expression sheets for my Cinderella-as-a-knight character, all hand inked.</p>
-            </div>
-          </div>
-
-          <!-- Slide 5: Granny Smith -->
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="GrannySmithScreen.png" alt="A drag queen boxer in the shape of an apple bursting out of a small knitted cardigan">
-            </div>
-            <div class="slide-caption">
-              <h2>Granny Smith, Drag Queen Boxer</h2>
-              <p>Need I say more?</p>
-            </div>
-          </div>
-
-          <!-- Slide 6: Wood Magic -->
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="PhotiosCharacterSheet1.jpg" alt="Character sheet for Photios, wearing a cloak made entirely of dried bark">
-            </div>
-            <div class="slide-caption">
-              <h2>Wood Magic — Original Story</h2>
-              <p>Two character sheets for an original story about a world where magic is infused into wood.</p>
-            </div>
-          </div>
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="OrpheusCharacterSheet1.jpg" alt="Character sheet for Orpheus, a young person with short brown hair in a knot">
-            </div>
-            <div class="slide-caption">
-              <h2>Wood Magic — Original Story</h2>
-              <p>Two character sheets for an original story about a world where magic is infused into wood.</p>
-            </div>
-          </div>
-
-          <!-- Slide 7: Jia -->
-          <div class="carousel-slide">
-            <div class="slide-media">
-              <img src="Jia1.png" alt="Jia character art 1">
-              <img src="Jia2.png" alt="Jia character art 2">
-              <img src="Jia3.png" alt="Jia character art 3">
-            </div>
-            <div class="slide-caption">
-              <h2>Jia — From Fairy Godmother to Main Character</h2>
-              <p>A character I created originally as a fairy godmother for my Cinderella story, but who had too much main character energy and needed a story — or video game — of her own.</p>
-            </div>
-          </div>
-
-        </div><!-- end .carousel-track -->
-      </div><!-- end .carousel-track-container -->
-
-      <!-- Arrows -->
-      <button class="carousel-btn prev" aria-label="Previous slide">&#8592;</button>
-      <button class="carousel-btn next" aria-label="Next slide">&#8594;</button>
-
-      <!-- Dot indicators -->
-      <div class="carousel-dots"></div>
-
-      <!-- Autoplay toggle -->
-      <button class="autoplay-toggle" aria-label="Pause autoplay">&#9646;&#9646;</button>
+  <main id="main">
+  <header class="page-head"><div class="wrap">
+    <h1>Character &amp; Environment</h1>
+    <p class="intro">Concept art, character sheets, and expression studies, from class projects to original stories I&#x27;m developing.</p>
+    <ul class="jump" aria-label="Jump to a project"><li><a href="#medusa">Medusa: Space Punk Romance</a></li><li><a href="#seal">Seal Character</a></li><li><a href="#vocaloid">Vocaloid Character</a></li><li><a href="#vampire">Autistic Vampire Webseries</a></li><li><a href="#cinderella">Cinderella as a Knight</a></li><li><a href="#granny">Granny Smith, Drag Queen Boxer</a></li><li><a href="#wood-magic">Wood Magic: Original Story</a></li><li><a href="#jia">Jia: From Fairy Godmother to Main Character</a></li></ul>
+  </div></header>
+  <section class="project" id="medusa" aria-labelledby="medusa-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">01</p>
+        <h2 id="medusa-t">Medusa: Space Punk Romance</h2>
+        <p>Concept art, character, and spaceship and little guy design for a school project where we recreated the story of Medusa as a space punk lesbian romance.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Concept art</li><li>Character design</li><li>Spaceship design</li><li>School project</li></ul>
+      </div>
+      <div class="project-media"><div class="block"><div class="gallery"><figure><button class="thumb" type="button" aria-label="Enlarge image: Medusa concept art 1"><img src="Med1.png" alt="Medusa concept art 1" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Medusa concept art 2"><img src="Med2.png" alt="Medusa concept art 2" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Medusa concept art 3"><img src="Med3.png" alt="Medusa concept art 3" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Presenting the final Medusa art in the Norris Cinema Theater"><img src="PresentingArt.png" alt="Presenting the final Medusa art in the Norris Cinema Theater" loading="lazy"></button><figcaption>Presenting the final art in the Norris Cinema Theater.</figcaption></figure></div></div></div>
     </div>
-
-    <footer> Last Updated: March 2026 </footer>
-  </div>
-  </body>
+  </section>
+  <section class="project" id="seal" aria-labelledby="seal-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">02</p>
+        <h2 id="seal-t">Seal Character</h2>
+        <p>Concept art for a character I designed for a character design class, a Pacific harbor seal.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Concept art</li><li>Character design</li><li>Class project</li></ul>
+      </div>
+      <div class="project-media"><div class="block"><div class="gallery"><figure><button class="thumb" type="button" aria-label="Enlarge image: Pacific harbor seal character concept art"><img src="Seal1.png" alt="Pacific harbor seal character concept art" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Pacific harbor seal character concept art, second view"><img src="Seal2.png" alt="Pacific harbor seal character concept art, second view" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="vocaloid" aria-labelledby="vocaloid-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">03</p>
+        <h2 id="vocaloid-t">Vocaloid Character</h2>
+        <p>Concept art for a group project where we designed an original vocaloid character.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Concept art</li><li>Character design</li><li>Group project</li></ul>
+      </div>
+      <div class="project-media"><div class="block"><div class="gallery three"><figure><button class="thumb" type="button" aria-label="Enlarge image: Vocaloid character concept art 1"><img src="Azur1.png" alt="Vocaloid character concept art 1" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Vocaloid character concept art 2"><img src="Azur2.png" alt="Vocaloid character concept art 2" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Vocaloid character concept art 3"><img src="Azur3.png" alt="Vocaloid character concept art 3" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="vampire" aria-labelledby="vampire-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">04</p>
+        <h2 id="vampire-t">Autistic Vampire Webseries</h2>
+        <p>Characters from a webseries I plan on creating, about how autistic people are often portrayed as stereotypical monsters and how many autistic traits mesh well with vampire qualities.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Character design</li><li>Webseries</li></ul>
+      </div>
+      <div class="project-media"><div class="block"><div class="gallery one"><figure><button class="thumb" type="button" aria-label="Enlarge image: Three characters: one big, creepy but cute bat, one very spiky, and one depresso espresso fairy"><img src="AutisticVampires.png" alt="Three characters: one big, creepy but cute bat, one very spiky, and one depresso espresso fairy" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="cinderella" aria-labelledby="cinderella-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">05</p>
+        <h2 id="cinderella-t">Cinderella as a Knight</h2>
+        <p>Facial expression sheets for my Cinderella-as-a-knight character, all hand inked.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Hand inked</li><li>Expression sheets</li><li>Character design</li></ul>
+      </div>
+      <div class="project-media"><div class="block"><div class="gallery three"><figure><button class="thumb" type="button" aria-label="Enlarge image: Cinderella knight facial expressions, sheet 1"><img src="CindChar1.png" alt="Cinderella knight facial expressions, sheet 1" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Cinderella knight facial expressions, sheet 2"><img src="CindChar2.png" alt="Cinderella knight facial expressions, sheet 2" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Cinderella knight facial expressions, sheet 3"><img src="CindChar3.png" alt="Cinderella knight facial expressions, sheet 3" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="granny" aria-labelledby="granny-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">06</p>
+        <h2 id="granny-t">Granny Smith, Drag Queen Boxer</h2>
+        <p>A drag queen boxer shaped like an apple, bursting out of a small knitted cardigan.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Character design</li></ul>
+      </div>
+      <div class="project-media"><div class="block"><div class="gallery one"><figure><button class="thumb" type="button" aria-label="Enlarge image: A drag queen boxer in the shape of an apple bursting out of a small knitted cardigan"><img src="GrannySmithScreen.png" alt="A drag queen boxer in the shape of an apple bursting out of a small knitted cardigan" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="wood-magic" aria-labelledby="wood-magic-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">07</p>
+        <h2 id="wood-magic-t">Wood Magic: Original Story</h2>
+        <p>Two character sheets for an original story about a world where magic is infused into wood.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Character sheets</li><li>Worldbuilding</li><li>Original story</li></ul>
+      </div>
+      <div class="project-media"><div class="block"><div class="gallery"><figure><button class="thumb" type="button" aria-label="Enlarge image: Character sheet for Photios, wearing a cloak made entirely of dried bark"><img src="PhotiosCharacterSheet1.jpg" alt="Character sheet for Photios, wearing a cloak made entirely of dried bark" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Character sheet for Orpheus, a young person with short brown hair in a knot"><img src="OrpheusCharacterSheet1.jpg" alt="Character sheet for Orpheus, a young person with short brown hair in a knot" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="jia" aria-labelledby="jia-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">08</p>
+        <h2 id="jia-t">Jia: From Fairy Godmother to Main Character</h2>
+        <p>A character I created originally as a fairy godmother for my Cinderella story, but who had too much main character energy and needed a story, or a video game, of her own.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Character design</li><li>Original character</li></ul>
+      </div>
+      <div class="project-media"><div class="block"><div class="gallery three"><figure><button class="thumb" type="button" aria-label="Enlarge image: Jia character art 1"><img src="Jia1.png" alt="Jia character art 1" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Jia character art 2"><img src="Jia2.png" alt="Jia character art 2" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Jia character art 3"><img src="Jia3.png" alt="Jia character art 3" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  </main>
+  <div class="pager"><div class="pager-inner"><a class="btn btn-ghost" href="FabLab.html">&larr; Fab Lab</a><a class="btn btn-solid" href="GraphicDesign.html">Graphic Design &rarr;</a></div></div>
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 Davia Dowd. IML 300, University of Southern California. Last updated March 2026.</span>
+      <nav aria-label="Footer">
+        <a href="FabLab.html">Fab Lab</a>
+        <a href="CharacterEnvironment.html">Character &amp; Environment</a>
+        <a href="GraphicDesign.html">Graphic Design</a>
+        <a href="coding.html">Coding</a>
+        <a href="mailto:dferree@usc.edu">dferree@usc.edu</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog id="lb" aria-label="Enlarged image">
+    <div class="lb-inner">
+      <button class="lb-close" type="button">Close</button>
+      <img id="lb-img" src="" alt="">
+      <div class="lb-cap" id="lb-cap"></div>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var dlg = document.getElementById('lb');
+      if (!dlg || !dlg.showModal) return;
+      var img = document.getElementById('lb-img');
+      var cap = document.getElementById('lb-cap');
+      document.querySelectorAll('.thumb').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.querySelector('img');
+          img.src = t.currentSrc || t.src;
+          img.alt = t.alt;
+          cap.textContent = t.alt;
+          dlg.showModal();
+        });
+      });
+      dlg.addEventListener('click', function (ev) { if (ev.target === dlg || ev.target.classList.contains('lb-inner')) dlg.close(); });
+      dlg.querySelector('.lb-close').addEventListener('click', function () { dlg.close(); });
+    })();
+  </script>
+</body>
 </html>

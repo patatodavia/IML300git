@@ -1,121 +1,55 @@
-let blobs = [];
+// Stable replacement for Blob2.js: slow, drifting neon-green blobs on black.
+// Uses p5 global mode. The canvas is created once and only resized on window
+// resize (the blobs are never regenerated), so nothing blinks or reloads.
+
+var blobs = [];
 
 function setup() {
+  pixelDensity(1);            // keeps it light on high-resolution screens
   createCanvas(windowWidth, windowHeight);
-  
-  // Initialize 8 blobs for better connections
-  for (let i = 0; i < 8; i++) {
-    const radius = random(40, 90);
+  frameRate(30);
+  noiseDetail(3, 0.5);
+
+  for (var i = 0; i < 6; i++) {
     blobs.push({
-      x: random(100, width - 200),
-      y: height + radius- random(300),
-      vx: random(-1, 1) * 0.3,
-      vy: -0.7 - random(0.7),
-      radius: radius,
-      targetRadius: radius,
-      opacity: random(0.7, 1.0),
-      phase: random(TWO_PI)
+      x: random(0.1, 0.9),    // position as a fraction of the window
+      y: random(0.1, 0.9),
+      size: random(0.12, 0.26),
+      seed: random(1000),
+      speed: random(0.0006, 0.0016)
     });
   }
 }
 
 function draw() {
   background(0);
+  var t = frameCount;
 
-  // Update blob positions
-  blobs.forEach((blob) => {
-    blob.phase += 0.005;
-    
-    blob.x += blob.vx + sin(blob.phase) * 0.2;
-    blob.y += blob.vy;
+  for (var i = 0; i < blobs.length; i++) {
+    var b = blobs[i];
 
-    // Reset when reaching top
-    if (blob.y < -blob.radius - 100) {
-      blob.y = height + blob.radius + random(100);
-      blob.x = random(100, width - 200);
-      blob.targetRadius = random(40, 90);
+    // slow wandering motion, wrapped smoothly with noise
+    var cx = (noise(b.seed, t * b.speed) * 1.2 - 0.1) * width;
+    var cy = (noise(b.seed + 50, t * b.speed) * 1.2 - 0.1) * height;
+    var r = b.size * min(width, height);
+
+    fill(0, 255, 34, 22);
+    stroke(145, 249, 150, 90);
+    strokeWeight(1.5);
+
+    beginShape();
+    for (var a = 0; a < TWO_PI; a += TWO_PI / 80) {
+      // sample noise on a circle so the shape closes with no seam
+      var nx = cos(a) * 0.8 + 10;
+      var ny = sin(a) * 0.8 + 10;
+      var wobble = noise(nx + b.seed, ny, t * 0.004);
+      var rr = r * (0.65 + wobble * 0.7);
+      vertex(cx + cos(a) * rr, cy + sin(a) * rr);
     }
-
-    // Wrap horizontally
-    if (blob.x < -blob.radius) blob.x = width + blob.radius;
-    if (blob.x > width + blob.radius) blob.x = -blob.radius;
-
-    // Smooth radius changes
-    blob.radius += (blob.targetRadius - blob.radius) * 0.02;
-    
-    if (random() < 0.008) {
-      blob.targetRadius = random(40, 90);
-    }
-  });
-
-  // Draw connections between nearby blobs
-  blobs.forEach((blob1, i) => {
-    blobs.forEach((blob2, j) => {
-      if (i >= j) return;
-
-      const dx = blob2.x - blob1.x;
-      const dy = blob2.y - blob1.y;
-      const distance = dist(blob1.x, blob1.y, blob2.x, blob2.y);
-      const maxDistance = blob1.radius + blob2.radius + 60;
-
-      if (distance < maxDistance) {
-        const strength = 1 - distance / maxDistance;
-        const midX = (blob1.x + blob2.x) / 2;
-        const midY = (blob1.y + blob2.y) / 2;
-
-        // Draw connecting gradient
-        const ctx = drawingContext;
-        const gradient = ctx.createRadialGradient(
-          midX, midY, 0,
-          midX, midY, distance / 2
-        );
-        gradient.addColorStop(0, `rgba(0,255,127, ${strength * 0.6})`);
-        gradient.addColorStop(1, "rgba(0,255,60, 0)");
-
-        ctx.fillStyle = gradient;
-        noStroke();
-        circle(midX, midY, distance);
-      }
-    });
-  });
-
-  // Draw individual blobs
-  blobs.forEach((blob) => {
-    push();
-
-    // Soft outer glow
-    const ctx = drawingContext;
-    const outerGradient = ctx.createRadialGradient(
-      blob.x, blob.y, 0,
-      blob.x, blob.y, blob.radius * 1.8
-    );
-    outerGradient.addColorStop(0, `rgba(0, 255, 50, ${blob.opacity * 0.4})`);
-    outerGradient.addColorStop(0.5, `rgba(0, 255, 40, ${blob.opacity * 0.2})`);
-    outerGradient.addColorStop(1, "rgba(0, 255, 30, 0)");
-
-    ctx.fillStyle = outerGradient;
-    noStroke();
-    circle(blob.x, blob.y, blob.radius * 1.8 * 2);
-
-    // Main circular blob with gradient
-    const blobGradient = ctx.createRadialGradient(
-      blob.x - blob.radius * 0.3,
-      blob.y - blob.radius * 0.3,
-      0,
-      blob.x, blob.y, blob.radius
-    );
-    blobGradient.addColorStop(0, `rgba(90, 255, 90, ${blob.opacity})`);
-    blobGradient.addColorStop(0.6, `rgba(50, 255, 50, ${blob.opacity * 0.95})`);
-    blobGradient.addColorStop(1, `rgba(30, 200, 30, ${blob.opacity * 0.85})`);
-
-    ctx.fillStyle = blobGradient;
-    noStroke();
-    circle(blob.x, blob.y, blob.radius * 2);
-
-    pop();
-  });
+    endShape(CLOSE);
+  }
 }
 
 function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
+  resizeCanvas(windowWidth, windowHeight);   // resize only; never reset the blobs
 }

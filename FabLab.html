@@ -1,193 +1,219 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FabLabs</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.js"></script>
-  <script src="Blob2.js"></script>
-  <link rel="stylesheet" href="indexstyle.css">
- <script src="Carousel.js"></script>
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fab Lab Projects | Davia Dowd</title>
+  <meta name="description" content="Laser cutting and fabrication projects by Davia Dowd, student tech at the USC Fab Lab.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Karantina:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+:root{--bg:#000;--text:#e8e8e8;--muted:#9a9a9a;--green:rgb(0,255,34);--green-soft:rgb(145,249,150);
+--line:rgba(145,249,150,.28);--display:'Karantina','Impact',system-ui,sans-serif;
+--body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--nav-h:64px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.65;margin:0;
+min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(60vmax 40vmax at 90% -10%,rgba(0,255,34,.10),transparent 70%),
+radial-gradient(50vmax 40vmax at -10% 60%,rgba(145,249,150,.07),transparent 70%)}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--green);color:#000;padding:8px 16px;border-radius:6px;z-index:1000}
+.skip-link:focus{left:8px}
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;min-height:var(--nav-h);display:flex;align-items:center;
+justify-content:space-between;flex-wrap:wrap;gap:4px 24px;padding:8px 32px;background:rgba(0,0,0,.94);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;color:#fff;text-transform:uppercase;letter-spacing:.04em}
+.wordmark:hover{text-decoration:none;color:var(--green-soft)}
+.nav-links{display:flex;flex-wrap:wrap;gap:2px 6px}
+.nav-links a{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;color:var(--green-soft);padding:8px 12px;border-radius:8px;transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--green);color:#000;text-decoration:none}
+.nav-links a[aria-current="page"]{background:var(--green-soft);color:#000}
+.page-head{padding:calc(var(--nav-h) + 72px) 32px 40px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(56px,10vw,120px);line-height:.92;margin:0 0 20px;color:#fff;text-transform:uppercase}
+h1::before{content:"";display:block;width:64px;height:5px;background:var(--green);margin-bottom:22px}
+.intro{max-width:60ch;margin:0;color:var(--text);font-size:20px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.jump a{display:block;font-size:14px;color:var(--green-soft);border:1px solid var(--line);border-radius:999px;padding:4px 14px}
+.jump a:hover{background:var(--green-soft);color:#000;text-decoration:none}
+.project{padding:56px 32px;border-top:1px solid var(--line)}
+.project-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:48px}
+.project-text{position:sticky;top:calc(var(--nav-h) + 24px);align-self:start}
+.num{font-family:var(--display);font-size:26px;line-height:1;color:var(--muted);margin:0 0 10px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,5vw,56px);line-height:.95;margin:0 0 14px;color:#fff}
+.project-text p{margin:0 0 16px;color:var(--text);font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:13px;color:var(--green-soft);border:1px solid var(--line);border-radius:999px;padding:2px 12px}
+.block{margin:0 0 32px}.block:last-child{margin-bottom:0}
+.block-label{font-family:var(--display);font-weight:700;font-size:28px;line-height:1;color:var(--green-soft);margin:0 0 6px}
+.block-note{margin:0 0 14px;color:var(--muted);font-size:16px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+.gallery.one{grid-template-columns:1fr}
+.gallery.three{grid-template-columns:repeat(3,1fr)}
+.gallery figure{margin:0}
+.thumb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.thumb img{display:block;width:100%;height:auto;background:#111;border:1px solid var(--line);border-radius:10px;transition:border-color .2s}
+.thumb:hover img,.thumb:focus-visible img{border-color:var(--green)}
+figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.video{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#111}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+dialog#lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog#lb::backdrop{background:rgba(0,0,0,.92)}
+.lb-inner{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 24px 24px}
+.lb-inner img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:6px}
+.lb-cap{color:var(--muted);font-size:15px;text-align:center;min-height:1.2em}
+.lb-close{position:absolute;top:14px;right:18px;font-family:var(--display);font-weight:700;font-size:28px;color:#000;background:var(--green-soft);border:0;border-radius:8px;padding:6px 18px;cursor:pointer}
+.lb-close:hover{background:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;padding:24px;border:2px solid var(--line);border-radius:10px;background:rgba(0,0,0,.35)}
+.card h2{font-size:44px}
+.card .num{margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:18px}
+.btn{font-family:var(--display);font-weight:700;font-size:26px;line-height:1;padding:10px 22px;border-radius:10px;border:2px solid var(--green-soft);transition:background .2s,color .2s,border-color .2s}
+.btn:hover{text-decoration:none}
+.btn-solid{background:var(--green-soft);color:#000}.btn-solid:hover{background:var(--green);border-color:var(--green)}
+.btn-ghost{background:transparent;color:var(--green-soft)}.btn-ghost:hover{background:var(--green-soft);color:#000}
+.simple{padding:56px 32px;border-top:1px solid var(--line)}
+.simple p{max-width:62ch;margin:0 0 16px}
+.pager{padding:40px 32px;border-top:1px solid var(--line)}
+.pager-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding:28px 32px;font-size:14px;color:var(--muted)}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+.footer-inner nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media(max-width:900px){.project-grid{grid-template-columns:1fr;gap:28px}.project-text{position:static}}
+@media(max-width:720px){.site-nav{padding:8px 16px;justify-content:center}.nav-links a{font-size:22px;padding:6px 9px}.wordmark{font-size:30px}
+.page-head{padding:calc(var(--nav-h) + 90px) 20px 32px}.project,.simple,.pager,footer{padding-left:20px;padding-right:20px}
+.gallery,.gallery.three{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
 <body>
- <div class="nav-dropdown">
-  <span class="nav-dropdown-btn">MENU ▾</span>
-  <div class="nav-dropdown-menu">
-    <a href="index.html">HOME</a>
-    <a href="FabLab.html">FAB LAB (Laser Engraving) PROJECTS</a>
-    <a href="CharacterEnvironment.html">CHARACTER & ENVIRONMENT DESIGN</a>
-    <a href="GraphicDesign.html">GRAPHIC DESIGN PROJECTS</a>
-    <a href="coding.html">CODING PROJECTS</a>
-  </div>
-</div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <a class="wordmark" href="index.html">Davia Dowd</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="FabLab.html" aria-current="page">Fab Lab</a>
+      <a href="CharacterEnvironment.html">Character &amp; Environment</a>
+      <a href="GraphicDesign.html">Graphic Design</a>
+      <a href="coding.html">Coding</a>
     </nav>
+  </header>
 
-<div class="content">
-<h1>Fabrication Lab Projects</h1>
-<p>I currently am a student tech at the USC Fab Lab, where there are 3D Printers as well as a Laser Cutter. Below are some of my projects using these machines.</p>
-
-<!-- <ul>
-  <li data-accName="Item 1">
-    <h2>Page 1</h2>
-  </li>
-  <li data-accName="Item 2">
-    <h2>Page 2</h2>
-  </li>
-  <li data-accName="Item 3">
-    <h2>Page 3</h2>
-  </li>
-  <li data-accName="Item 4">
-    <h2>Page 4</h2>
-  </li>
-</ul>
-
-    <h1> I currently am a student tech at the USC Fab Lab, where there are 3D Printers as well as a Laser Cutter. Below are some of my projects using these machines.</h1>
-<p> This is a video that shows how I made a puppet of one of my character designs. It has replaceable expressions for faces and is made of both poplar wood, wire, and leather.</p>
-<iframe src="https://vimeo.com/1170124212?share=copy&fl=sv&fe=ci" width="50%" height="600" title="p5.js Sketch 1" style="border:1px solid #ccc;"></iframe>
-<img src="Screenshot 2026-03-05 at 11.45.34 AM.png" alt="A puppet of a character with short spiky hair , made of wood, wire, and leather, with replaceable facial expressions" style="width:60%; height:auto;">
-<img src="LittlePuppetJacket.png" style="width: 60% ; height:auto;" alt="A close up of the puppet's jacket, which is made of leather ">
-<p>As part of my work with the USC Fabrication Lab, I was requested to make material templates to see the way that materials work best with dofferent raster and vector, laser seting, below are the examples I made for Leather and Acrylic. </p>
-    <img src="LeatherMatTemp.png" style="width:60%; height:auto;">
-    <img src="LaserAcrylic.png" style="width:60%; height:auto;">
-    <p>Below is a custom keychain I designed myself and printed with acrylic.</p>
-    <img src="Zapachu Acrylic.png" style="width:40%; height:auto;">
-    <p> Some tokens I created to sell at an upcoming local art market.</p>
-    <img src="Token1.png" style="width:40%; height:auto;">
-    <img src="Token2.png" style="width:40%; height:auto;">
-    <img src="Token3.png" style="width:40%; height:auto;">
-
-    <p>Here are two frames that I made as presents for my sister and Dad, I designed and Laser Cut each one.</p>
-    <img src="FrameLaserCut.png" style="width:40%; height:auto;"> </br>
-    <img src="DuneLserCutFInal.png" style="width:40%; height:auto;">
-    <img src="DesignFrame.png" style="width: 60%; height:auto;">
-    <img src="DesignFrame2.png" style="width: 40%; height:auto;">
-    <img src="Token4.jpeg" style="width:40%; height:auto;"> 
-    <p> This is one of my first projects on the Laser Cutter. I designed a series of Phonecian boat tokens for a project called tokenizing Lebanon.</p>
-    <img src="Boat1.png" style="width:60%; height:auto;">
-    <img src="Boat2.png" style="width:40%; height:auto;"> -->
-    
-    <div class="carousel-wrapper">
-  <div class="carousel-track-container">
-    <div class="carousel-track">
-
-      <!-- Slide 1: Puppet -->
-      
-      <div class="carousel-slide">
-        <div class="slide-media">
-          <img src="Screenshot 2026-03-05 at 11.45.34 AM.png" alt="Puppet full view">
-          <img src="LittlePuppetJacket.png" alt="Puppet jacket close-up">
-        </div>
-        <div class="slide-caption">
-          <h2>Wood & Leather Puppet</h2>
-          <p>A puppet of one of my character designs with replaceable expressions, made of poplar wood, wire, and leather.</p>
-        </div>
+  <main id="main">
+  <header class="page-head"><div class="wrap">
+    <h1>Fab Lab Projects</h1>
+    <p class="intro">I&#x27;m a student tech at the USC Fab Lab, which has 3D printers and a laser cutter. These are some of my projects using those machines.</p>
+    <ul class="jump" aria-label="Jump to a project"><li><a href="#puppet">Wood &amp; Leather Puppet</a></li><li><a href="#templates">Material Templates</a></li><li><a href="#keychain">Custom Keychain</a></li><li><a href="#tokens">Art Market Tokens</a></li><li><a href="#frames">Custom Laser Cut Frames</a></li><li><a href="#boats">Phoenician Boat Tokens</a></li></ul>
+  </div></header>
+  <section class="project" id="puppet" aria-labelledby="puppet-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">01</p>
+        <h2 id="puppet-t">Wood &amp; Leather Puppet</h2>
+        <p>A puppet of one of my character designs with replaceable expressions, made of poplar wood, wire, and leather.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Poplar wood</li><li>Wire</li><li>Leather</li><li>Laser cutting</li></ul>
       </div>
-
-      <div class="carousel-slide">
-        <div class="slide-media">
-        <iframe width="315" height="560" src="https://www.youtube.com/embed/43mfHF7fJVA?si=OI73Njm34u2ABInn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe>
-        </div>
-        <div class="slide-caption">
-          <h2>Wood & Leather Puppet Production Video</h2>
-          <p>A video showing the production of the puppet on the previous page.</p>
-        </div>
+      <div class="project-media"><div class="block"><div class="gallery"><figure><button class="thumb" type="button" aria-label="Enlarge image: Full view of the wood and leather puppet"><img src="PuppetFull.png" alt="Full view of the wood and leather puppet" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Close-up of the puppet&#x27;s leather jacket"><img src="LittlePuppetJacket.png" alt="Close-up of the puppet&#x27;s leather jacket" loading="lazy"></button></figure></div></div><div class="block"><h3 class="block-label">Production video</h3><p class="block-note">A video showing how the puppet was made.</p><div class="video"><iframe src="https://www.youtube.com/embed/43mfHF7fJVA" title="Wood and leather puppet production video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div><div class="block"><h3 class="block-label">Part 2: new pants</h3><p class="block-note">The pants were redone and sewn in a different type of leather.</p><div class="gallery one"><figure><button class="thumb" type="button" aria-label="Enlarge image: The puppet&#x27;s sewn leather pants"><img src="PuppetPants.png" alt="The puppet&#x27;s sewn leather pants" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="templates" aria-labelledby="templates-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">02</p>
+        <h2 id="templates-t">Material Templates</h2>
+        <p>Laser settings templates I created for the USC Fab Lab, testing raster and vector settings for leather and acrylic.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Leather</li><li>Acrylic</li><li>Raster</li><li>Vector</li></ul>
       </div>
-
-      <div class="carousel-slide">
-        <div class="slide-media">
-            <img src="Screenshot 2026-03-08 at 1.26.30 AM.png" alt="Puppet pants sewn">
-        </div>
-        <div class="slide-caption">
-          <h2>Wood & Leather Puppet Part 2</h2>
-          <p>Pants redone and sewn with a different type of leather.</p>
-        </div>
+      <div class="project-media"><div class="block"><div class="gallery"><figure><button class="thumb" type="button" aria-label="Enlarge image: Laser settings test template for leather"><img src="LeatherMatTemp.png" alt="Laser settings test template for leather" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Laser settings test template for acrylic"><img src="LaserAcrylic.png" alt="Laser settings test template for acrylic" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="keychain" aria-labelledby="keychain-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">03</p>
+        <h2 id="keychain-t">Custom Keychain</h2>
+        <p>A custom keychain I designed and laser cut from acrylic.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Acrylic</li><li>Laser cutting</li></ul>
       </div>
-
-      <!-- Slide 2: Material Templates -->
-      <div class="carousel-slide">
-        <div class="slide-media">
-          <img src="LeatherMatTemp.png" alt="Leather material template">
-          <img src="LaserAcrylic.png" alt="Acrylic laser template">
-        </div>
-        <div class="slide-caption">
-          <h2>Material Templates</h2>
-          <p>Laser settings templates I created for the USC Fab Lab, testing raster and vector settings for Leather and Acrylic.</p>
-        </div>
+      <div class="project-media"><div class="block"><div class="gallery one"><figure><button class="thumb" type="button" aria-label="Enlarge image: Custom laser cut acrylic keychain"><img src="Zapachu%20Acrylic.png" alt="Custom laser cut acrylic keychain" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="tokens" aria-labelledby="tokens-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">04</p>
+        <h2 id="tokens-t">Art Market Tokens</h2>
+        <p>Tokens I designed and laser cut to sell at a local art market.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Laser cutting</li><li>Product design</li></ul>
       </div>
-
-      <!-- Slide 3: Keychain -->
-      <div class="carousel-slide">
-        <div class="slide-media">
-          <img src="Zapachu Acrylic.png" alt="Custom acrylic keychain">
-        </div>
-        <div class="slide-caption">
-          <h2>Custom Keychain</h2>
-          <p>A custom keychain I designed and laser cut from acrylic.</p>
-        </div>
+      <div class="project-media"><div class="block"><div class="gallery three"><figure><button class="thumb" type="button" aria-label="Enlarge image: Art market token 1"><img src="Token1.png" alt="Art market token 1" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Art market token 2"><img src="Token2.png" alt="Art market token 2" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Art market token 4"><img src="Token4.jpeg" alt="Art market token 4" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="frames" aria-labelledby="frames-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">05</p>
+        <h2 id="frames-t">Custom Laser Cut Frames</h2>
+        <p>Frames I designed and laser cut as gifts for my sister and dad.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Laser cutting</li><li>Wood</li><li>Design files</li></ul>
       </div>
-
-      <!-- Slide 4: Tokens -->
-      <div class="carousel-slide">
-        <div class="slide-media">
-          <img src="Token1.png" alt="Token 1">
-          <img src="Token2.png" alt="Token 2">
-        </div>
-        <div class="slide-caption">
-          <h2>Art Market Tokens</h2>
-          <p>Tokens I designed and laser cut to sell at an upcoming local art market.</p>
-        </div>
+      <div class="project-media"><div class="block"><h3 class="block-label">Finished frames</h3><div class="gallery"><figure><button class="thumb" type="button" aria-label="Enlarge image: Laser cut frame"><img src="FrameLaserCut.png" alt="Laser cut frame" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Dune-themed laser cut frame"><img src="DuneLserCutFInal.png" alt="Dune-themed laser cut frame" loading="lazy"></button></figure></div></div><div class="block"><h3 class="block-label">Design files</h3><div class="gallery"><figure><button class="thumb" type="button" aria-label="Enlarge image: Frame design file"><img src="DesignFrame.png" alt="Frame design file" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Second frame design file"><img src="DesignFrame2.png" alt="Second frame design file" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  <section class="project" id="boats" aria-labelledby="boats-t">
+    <div class="project-grid">
+      <div class="project-text">
+        <p class="num">06</p>
+        <h2 id="boats-t">Phoenician Boat Tokens</h2>
+        <p>One of my first laser cutter projects: a series of Phoenician boat tokens for a project called Tokenizing Lebanon.</p>
+        <ul class="tags" aria-label="Materials and tools"><li>Laser cutting</li><li>Tokenizing Lebanon</li></ul>
       </div>
-
-      <!-- Slide 5: Frames -->
-      <div class="carousel-slide">
-        <div class="slide-media">
-          <img src="FrameLaserCut.png" alt="Laser cut frame">
-          <img src="DuneLserCutFInal.png" alt="Dune laser cut frame">
-        </div>
-        <div class="slide-caption">
-          <h2>Custom Laser Cut Frames</h2>
-          <p>Frames I designed and laser cut as gifts for my sister and dad.</p>
-        </div>
-      </div>
-
-      <div class="carousel-slide">
-        <div class="slide-media">
-          <img src="DesignFrame.png" alt="Frame design">
-          <img src="DesignFrame2.png" alt="Frame design 2">
-          <img src="Token4.jpeg" alt="Token 4">
-        </div>
-        <div class="slide-caption">
-          <h2>Custom Laser Cut Frames Part 2</h2>
-          <p>Frames I designed and laser cut as gifts for my sister and dad.</p>
-        </div>
-      </div>
-
-
-
-      <!-- Slide 6: Phoenician Boats -->
-      <div class="carousel-slide">
-        <div class="slide-media">
-          <img src="Boat1.png" alt="Phoenician boat token">
-          <img src="Boat2.png" alt="Phoenician boat token 2">
-        </div>
-        <div class="slide-caption">
-          <h2>Phoenician Boat Tokens</h2>
-          <p>One of my first laser cutter projects — a series of Phoenician boat tokens for a project called Tokenizing Lebanon.</p>
-        </div>
-      </div>
-
-    </div><!-- end .carousel-track -->
-  </div><!-- end .carousel-track-container -->
-
-  <!-- Arrows -->
-  <button class="carousel-btn prev" aria-label="Previous slide">&#8592;</button>
-  <button class="carousel-btn next" aria-label="Next slide">&#8594;</button>
-
-  <!-- Dot indicators -->
-  <div class="carousel-dots"></div>
-
-  <!-- Autoplay toggle -->
-  <button class="autoplay-toggle" aria-label="Pause autoplay">&#9646;&#9646;</button>
-</div>
-
-    
+      <div class="project-media"><div class="block"><div class="gallery"><figure><button class="thumb" type="button" aria-label="Enlarge image: Phoenician boat token"><img src="Boat1.png" alt="Phoenician boat token" loading="lazy"></button></figure><figure><button class="thumb" type="button" aria-label="Enlarge image: Second Phoenician boat token"><img src="Boat2.png" alt="Second Phoenician boat token" loading="lazy"></button></figure></div></div></div>
+    </div>
+  </section>
+  </main>
+  <div class="pager"><div class="pager-inner"><a class="btn btn-ghost" href="index.html">&larr; Home</a><a class="btn btn-solid" href="CharacterEnvironment.html">Character &amp; Environment &rarr;</a></div></div>
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 Davia Dowd. IML 300, University of Southern California.</span>
+      <nav aria-label="Footer">
+        <a href="FabLab.html">Fab Lab</a>
+        <a href="CharacterEnvironment.html">Character &amp; Environment</a>
+        <a href="GraphicDesign.html">Graphic Design</a>
+        <a href="coding.html">Coding</a>
+        <a href="mailto:dferree@usc.edu">dferree@usc.edu</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog id="lb" aria-label="Enlarged image">
+    <div class="lb-inner">
+      <button class="lb-close" type="button">Close</button>
+      <img id="lb-img" src="" alt="">
+      <div class="lb-cap" id="lb-cap"></div>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var dlg = document.getElementById('lb');
+      if (!dlg || !dlg.showModal) return;
+      var img = document.getElementById('lb-img');
+      var cap = document.getElementById('lb-cap');
+      document.querySelectorAll('.thumb').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var t = btn.querySelector('img');
+          img.src = t.currentSrc || t.src;
+          img.alt = t.alt;
+          cap.textContent = t.alt;
+          dlg.showModal();
+        });
+      });
+      dlg.addEventListener('click', function (ev) { if (ev.target === dlg || ev.target.classList.contains('lb-inner')) dlg.close(); });
+      dlg.querySelector('.lb-close').addEventListener('click', function () { dlg.close(); });
+    })();
+  </script>
+</body>
+</html>
